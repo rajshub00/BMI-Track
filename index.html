@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --primary:#92afff; /* soft light blue for accents */
+            --heading:#92afff;
+            --subtext:#c4c9d3;
+            --text:#e6ebf5;
+            --muted:#a9b6c8;
+
+            --bg-start:#8fa0ff; /* softened blue */
+            --bg-end:#b9b3ff;   /* softened purple */
+
+            --card-bg:rgba(30,41,59,0.88); /* #1e293b with 88% opacity */
+            --card-border:rgba(255,255,255,0.10);
+            --card-radius:20px;
+            --card-shadow:0 12px 40px rgba(146,175,255,0.25);
+
+            --input-bg:#121827;
+            --input-border:#3b475e;
+            --input-focus:#92afff;
+            --placeholder:#4b5563;
+            --button-start:#7791f8;
+            --button-end:#5568f8;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:"Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+            color:var(--text);
+            background:
+                linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            min-height:100dvh;
+            display:grid;
+            place-items:center;
+            padding:1rem;
+            animation: bgFade .6s ease both;
+        }
+        @keyframes bgFade{from{opacity:.001} to{opacity:1}}
+        @media (max-width:480px){
+            body{background:
+                radial-gradient( 700px 420px at 12% 6%, rgba(111,123,247,.14) 0%, rgba(111,123,247,0) 55%),
+                radial-gradient( 60% 46% at 20% 30%, var(--mc1) 0%, transparent 65%),
+                radial-gradient( 62% 48% at 78% 20%, var(--mc3) 0%, transparent 65%),
+                radial-gradient( 60% 48% at 30% 78%, var(--mc2) 0%, transparent 65%),
+                radial-gradient( 56% 46% at 86% 80%, var(--mc4) 0%, transparent 65%),
+                radial-gradient( 52% 44% at 52% 52%, var(--mc5) 0%, transparent 65%),
+                linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));}
+        }
+        .card{
+            width:90vw;
+            max-width:370px;
+            background:var(--card-bg);
+            border-radius:var(--card-radius);
+            box-shadow:var(--card-shadow);
+            padding:2.5rem;
+            border:1px solid var(--card-border);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            animation: fadeUp .6s ease both;
+        }
+        @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+        .tagline{
+            margin:0 0 .5rem 0;
+            font-size:.9rem;
+            color:var(--subtext);
+            letter-spacing:.2px;
+        }
+        h1{
+            margin:.1rem 0 1.25rem 0;
+            font-family:"Poppins", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+            font-weight:700;
+            font-size:2.2rem;
+            line-height:1.2;
+            color:var(--heading);
+        }
+        .group{margin-bottom:1rem}
+        label{
+            display:block;
+            margin-bottom:.4rem;
+            font-size:1rem;
+            color:#ccd6f6;
+            font-family:"Roboto", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+        }
+        input[type="number"]{
+            width:100%;
+            padding:14px 18px;
+            height:56px;
+            border:1.5px solid var(--input-border);
+            border-radius:12px;
+            background:var(--input-bg);
+            color:var(--text);
+            font-size:1rem;
+            outline:none;
+            transition:border-color .3s ease, box-shadow .3s ease;
+        }
+        input[type="number"]::placeholder{color:var(--placeholder)}
+        input[type="number"]:focus{
+            border-color:var(--input-focus);
+            box-shadow:0 0 0 6px rgba(146,175,255,.15);
+        }
+        .actions{margin-top:1rem}
+        .btn{
+            width:100%;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:.5rem;
+            padding:1rem 1.25rem;
+            background:linear-gradient(135deg, var(--button-start), var(--button-end));
+            color:#fff;
+            border:none;
+            border-radius:28px;
+            font-weight:700;
+            letter-spacing:.5px;
+            font-size:1.05rem;
+            cursor:pointer;
+            transition:transform .3s ease, background-color .3s ease, box-shadow .3s ease;
+        }
+        .btn:hover{
+            transform:scale(1.05);
+            box-shadow:0 10px 30px rgba(119,145,248,.35);
+        }
+        .result{
+            margin-top:1rem;
+            font-size:1.15rem;
+            font-weight:700;
+            min-height:1.5em;
+            opacity:0;
+            transform:translateY(4px);
+            transition:opacity .4s ease, transform .4s ease;
+            color:#a3bffa;
+        }
+        .result.show{opacity:1; transform:translateY(0)}
+        .hint{
+            margin-top:.4rem;
+            font-size:.9rem;
+            color:var(--subtext);
+        }
+        @media (max-width:380px){
+            .card{padding:2rem}
+            h1{font-size:1.75rem}
+        }
+    </style>
+</head>
+<body>
+    <main class="card" role="main">
+        <p class="tagline">BMI Calculator – Minimal Edition</p>
+        <h1>BMI Calculator</h1>
+        <div class="group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" inputmode="decimal" min="1" step="0.1" placeholder="e.g., 70" aria-describedby="wHelp">
+            <div id="wHelp" class="hint" aria-hidden="true">Use kilograms. Decimals allowed.</div>
+        </div>
+        <div class="group">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" inputmode="decimal" min="1" step="0.1" placeholder="e.g., 175" aria-describedby="hHelp">
+            <div id="hHelp" class="hint" aria-hidden="true">Use centimeters. Decimals allowed.</div>
+        </div>
+        <div class="actions">
+            <button class="btn" onclick="calculateBMI()" aria-label="Calculate Body Mass Index">Calculate BMI</button>
+        </div>
+        <p id="result" class="result" aria-live="polite"></p>
+    </main>
+    <script src="index.js"></script>
+</body>
+</html>
